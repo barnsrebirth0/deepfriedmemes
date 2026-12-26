@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en" class="intro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Fried Memes ($DFM)</title>
+<meta name="description" content="2026 had no memes. Then one post brought deep fried memes into 2027. Now the replies are flooded with them. $DFM">
+<meta property="og:title" content="Deep Fried Memes ($DFM)">
+<meta property="og:description" content="2027 is the year memes come back. Deep fried.">
+<meta property="og:image" content="https://deepfriedmemes.fun/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0a08">
+<link rel="icon" href="assets/icon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<script src="config.js?v=2"></script>
+<style>
+  :root { --oil: #0c0a08; --pan: #17130f; --line: #2e261d; --paper: #f4ede1; --dim: #b3a691; --gold: #ffc21a; --fry: #ff6a1a; --red: #ff2d3f; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; overflow-x: clip; }
+  html.intro, html.intro body { overflow: hidden; height: 100%; }
+  body { background: var(--oil); color: var(--paper); font: 400 17px/1.65 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; font: 700 15px/1 "Inter", sans-serif; text-decoration: none; cursor: pointer; padding: 14px 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--pan); color: var(--paper); }
+  .btn:hover { border-color: #55463a; }
+  .btn.hot { background: var(--gold); color: #1a1206; border-color: var(--gold); }
+  .btn.hot:hover { background: #ffd04d; }
+  .btn.sm { padding: 10px 14px; font-size: 14px; border-radius: 10px; }
+
+  /* the meme wall */
+  .wall { position: fixed; inset: 0; z-index: 0; display: flex; gap: 10px; padding: 0 10px; overflow: hidden; }
+  .wall .col { flex: 1; display: flex; flex-direction: column; gap: 10px; animation: up var(--d) linear infinite; }
+  .wall .col:nth-child(even) { animation-direction: reverse; }
+  .wall img { width: 100%; display: block; border-radius: 8px; }
+  @keyframes up { to { transform: translateY(-50%); } }
+  .shade { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(70% 70% at 50% 50%, rgba(12,10,8,.72), rgba(12,10,8,.35) 70%, rgba(12,10,8,.6)); }
+  @media (prefers-reduced-motion: reduce) { .wall .col { animation: none; } }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 800 19px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.01em; background: rgba(12,10,8,.75); padding: 6px 14px 6px 6px; border-radius: 14px; border: 1.5px solid var(--line); }
+  .brand img, .brand canvas { width: 34px; height: 34px; border-radius: 9px; display: block; }
+  .right { display: flex; gap: 10px; }
+  .xbtn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: rgba(12,10,8,.8); border: 1.5px solid var(--line); color: var(--paper); }
+  .xbtn svg { width: 18px; height: 18px; }
+
+  main { position: relative; z-index: 2; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 96px 20px 60px; }
+  .panel { width: min(700px, 100%); background: rgba(12,10,8,.9); border: 1.5px solid var(--line); border-radius: 24px; padding: 34px; box-shadow: 0 40px 120px -20px #000; }
+  .logo { width: 132px; height: 132px; border-radius: 22px; overflow: hidden; transform: rotate(-3deg); box-shadow: 0 14px 40px -10px rgba(255,106,26,.55); margin-bottom: 22px; }
+  .logo img, .logo canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+  h1 { margin: 0 0 18px; font: 800 clamp(44px, 7vw, 76px)/.95 "Bricolage Grotesque", sans-serif; letter-spacing: -.035em; text-shadow: 3px 0 rgba(255,45,63,.75), -3px 0 rgba(255,194,26,.6); }
+  .lore p { margin: 0 0 14px; font-size: 18px; color: #e9dfcf; }
+  .lore a { color: var(--paper); text-decoration-color: var(--fry); text-underline-offset: 3px; }
+  .story { position: relative; height: 2.6em; margin: -4px 0 18px; font: 700 clamp(22px, 3vw, 30px)/1.25 "Bricolage Grotesque", sans-serif; letter-spacing: -.015em; color: var(--gold); }
+  .story span { position: absolute; inset: 0; opacity: 0; transform: translateY(14px); transition: opacity .45s, transform .45s; }
+  .story span.on { opacity: 1; transform: none; }
+  .story span.out { opacity: 0; transform: translateY(-14px); }
+  @media (max-width: 760px) { .story { height: 3.8em; } }
+  .lore p:last-child { color: var(--gold); font-weight: 600; }
+  .ca { display: flex; border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; margin: 24px 0 14px; background: #000; }
+  .ca code { flex: 1; padding: 13px 14px; font: 600 13px/1.35 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+  .ca button { border: 0; border-left: 1.5px solid var(--line); background: transparent; color: var(--gold); font: 700 14px "Inter", sans-serif; padding: 0 16px; cursor: pointer; }
+  .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .postlink { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--dim); font-weight: 600; font-size: 15px; text-decoration: none; }
+  .postlink:hover { color: var(--paper); }
+  .postlink svg { width: 14px; height: 14px; }
+  .home { width: min(1180px, 100%); display: grid; grid-template-columns: minmax(0, 700px) minmax(0, 420px); gap: 26px; align-items: center; justify-content: center; }
+  .postcard { background: rgba(12,10,8,.9); border: 1.5px solid var(--line); border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 40px 120px -20px #000; }
+  .pc-h { display: flex; justify-content: space-between; align-items: baseline; font: 700 15px "Inter", sans-serif; color: var(--paper); padding: 2px 4px 0; }
+  .pc-n { color: var(--gold); font-size: 13px; }
+  .xembed iframe { display: none; width: 100%; height: 540px; border: 0; border-radius: 14px; background: #000; }
+  .xembed.live iframe { display: block; }
+  .xembed.live .pc-fb { display: none; }
+  .pc-fb { display: block; text-decoration: none; }
+  .tw { background: #000; color: #e7e9ea; border: 1px solid #2f3336; border-radius: 16px; padding: 16px 18px 14px; font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; text-align: left; }
+  .tw .hd { display: flex; align-items: center; gap: 10px; }
+  .tw .av { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #e9e2ff, #b7a8d9); flex: none; display: block; }
+  .tw .nm { font-weight: 700; font-size: 15px; } .tw .hn { color: #71767b; font-size: 15px; }
+  .tw .xl { width: 22px; height: 22px; margin-left: auto; color: #e7e9ea; }
+  .tw .tx { display: block; font-size: 21px; line-height: 1.4; margin: 12px 0; }
+  .tw .dt { display: block; color: #71767b; font-size: 15px; } .tw .dt b { color: #e7e9ea; }
+  .btn .short { display: none; }
+  @media (max-width: 1100px) { .home { grid-template-columns: minmax(0, 700px); } }
+  @media (max-width: 760px) { .btn .long { display: none; } .btn .short { display: inline; } }
+  footer { position: relative; z-index: 2; text-align: center; padding: 0 20px 30px; color: var(--dim); font-size: 12px; }
+
+  /* fryer */
+  #fryer { position: fixed; inset: 0; z-index: 50; background: rgba(6,5,4,.94); display: none; place-items: center; padding: 20px; }
+  #fryer.open { display: grid; }
+  .fr { position: relative; width: min(1060px, 100%); max-height: calc(100vh - 40px); overflow: auto; background: var(--pan); border: 1.5px solid var(--line); border-radius: 20px; display: grid; grid-template-columns: 1.4fr 1fr; }
+  .fr-stage { background: #000; display: grid; place-items: center; padding: 18px; min-height: 360px; border-radius: 20px 0 0 20px; position: relative; }
+  #frOut { max-width: 100%; max-height: 70vh; display: block; cursor: pointer; border-radius: 6px; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+  .fr-stage .hint { position: absolute; left: 18px; bottom: 14px; font-size: 13px; color: #c9bba6; background: rgba(0,0,0,.6); padding: 6px 10px; border-radius: 8px; }
+  .fr-side { padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+  .fr-side h3 { margin: 0; font: 800 30px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; }
+  .heat-row { display: flex; justify-content: space-between; align-items: baseline; }
+  .heat-row b { font: 800 22px "Bricolage Grotesque", sans-serif; color: var(--gold); }
+  input[type=range] { width: 100%; accent-color: var(--fry); height: 28px; }
+  .scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--dim); margin-top: -4px; }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tool { padding: 11px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--oil); color: var(--paper); font: 600 14px "Inter", sans-serif; cursor: pointer; text-align: left; }
+  .tool[aria-pressed="true"] { border-color: var(--fry); background: #2a160b; }
+  .fr-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
+  .fr-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .fr-head h3 { font-size: 26px; line-height: 1.05; }
+
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--gold); color: #1a1206; padding: 10px 16px; border-radius: 10px; font-weight: 700; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 70; }
+  .toast.on { opacity: 1; }
+  #snd { position: fixed; left: 18px; bottom: 18px; z-index: 30; }
+  @media (max-width: 760px) { #snd { bottom: auto; top: 70px; left: auto; right: 20px; } }
+  #snd[hidden], #skip[hidden] { display: none; }
+
+  /* ---------- intro ---------- */
+  #intro { position: fixed; inset: 0; z-index: 40; background: #050403; overflow: hidden; color: var(--paper); }
+  #intro.gone { opacity: 0; pointer-events: none; transition: opacity .7s ease; }
+  #intro.shake { animation: shake .3s linear; }
+  @keyframes shake { 25% { transform: translate(-9px, 5px) rotate(-.5deg); } 50% { transform: translate(8px, -6px) rotate(.4deg); } 75% { transform: translate(-5px, -3px); } }
+  #flash { position: absolute; inset: 0; background: #fff4d6; opacity: 0; pointer-events: none; z-index: 9; }
+  #flash.on { animation: flash .6s ease-out; }
+  @keyframes flash { from { opacity: .95; } to { opacity: 0; } }
+  #iGate { position: absolute; inset: 0; border: 0; background: transparent; color: var(--paper); cursor: pointer; display: grid; place-content: center; gap: 18px; text-align: center; z-index: 10; transition: opacity .5s; font-family: "Inter", sans-serif; }
+  #iGate .g1 { font: 300 clamp(38px, 6vw, 76px)/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; }
+  #iGate .g2 { font-size: 13px; letter-spacing: .18em; color: #8b7d6a; animation: gp 1.6s ease-in-out infinite; }
+  #iGate .dial { width: 64px; height: 64px; margin: 0 auto 6px; border-radius: 50%; border: 2px solid #3a3026; position: relative; }
+  #iGate .dial::after { content: ""; position: absolute; left: 50%; top: 8px; width: 2px; height: 20px; background: var(--fry); transform-origin: 50% 24px; transform: translateX(-50%) rotate(-120deg); animation: dial 2.4s ease-in-out infinite; }
+  @keyframes dial { 50% { transform: translateX(-50%) rotate(-60deg); } }
+  @keyframes gp { 50% { opacity: .35; } }
+  #iGate.gone { opacity: 0; pointer-events: none; }
+  #flood { position: absolute; inset: 0; z-index: 3; }
+  #flood img { position: absolute; border-radius: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.6); animation: slam .13s cubic-bezier(.2,1.6,.4,1) both; }
+  @keyframes slam { from { transform: translate(-50%, -50%) scale(1.7) rotate(var(--r)); opacity: .2; } to { transform: translate(-50%, -50%) scale(1) rotate(var(--r)); opacity: 1; } }
+  #flood.clear { opacity: 0; transition: opacity .35s; }
+  .sc { position: absolute; inset: 0; z-index: 4; display: grid; place-content: center; text-align: center; padding: 0 6vw; opacity: 0; transition: opacity .45s ease, transform .8s cubic-bezier(.2,.8,.2,1); transform: scale(.97); }
+  .sc.on { opacity: 1; transform: none; }
+  .sc.out { opacity: 0; transform: scale(1.03); }
+  #s1 { font: 200 clamp(110px, 24vw, 330px)/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.05em; }
+  .line { font: 600 clamp(30px, 4.6vw, 60px)/1.15 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; }
+  .line > div { max-width: 18ch; }
+  .line .dim { display: block; color: #8b7d6a; font-weight: 400; margin-top: 10px; font-size: .7em; }
+  #iTweet { position: absolute; left: 50%; top: 50%; z-index: 5; width: min(550px, 92vw); transform: translate(-50%, -50%) scale(.94); opacity: 0; transition: opacity .6s, transform .9s cubic-bezier(.2,.8,.2,1); }
+  #iTweet.on { opacity: 1; transform: translate(-50%, -50%); }
+  #iTweet.out { opacity: 0; transform: translate(-50%, -50%) scale(1.04); }
+  #iTweet iframe { display: none; width: 100%; height: 560px; border: 0; border-radius: 14px; pointer-events: none; background: #000; }
+  #iTweet.live iframe { display: block; }
+  #iTweet.live .tw { display: none; }
+  .tw { background: #000; color: #e7e9ea; border: 1px solid #2f3336; border-radius: 16px; padding: 16px 18px 14px; font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; text-align: left; }
+  .tw .hd { display: flex; align-items: center; gap: 10px; }
+  .tw .av { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #e9e2ff, #b7a8d9); flex: none; }
+  .tw .nm { font-weight: 700; font-size: 15px; } .tw .hn { color: #71767b; font-size: 15px; }
+  .tw .xl { width: 22px; height: 22px; margin-left: auto; color: #e7e9ea; }
+  .tw .tx { font-size: clamp(19px, 3vw, 23px); line-height: 1.4; margin: 12px 0; }
+  .tw .dt { color: #71767b; font-size: 15px; } .tw .dt b { color: #e7e9ea; }
+  #skip { position: fixed; right: 18px; bottom: 18px; z-index: 45; }
+
+  @media (max-width: 760px) {
+    .fr { grid-template-columns: 1fr; } .fr-stage { border-radius: 20px 20px 0 0; }
+    .panel { padding: 24px; } .logo { width: 104px; height: 104px; }
+    .brand span { display: none; } .brand { padding: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="intro" aria-hidden="true">
+  <button id="iGate" type="button"><span class="dial"></span><span class="g1">Turn on the fryer</span><span class="g2">TAP TO START · SOUND ON</span></button>
+  <div id="flood"></div>
+  <div id="flash"></div>
+</div>
+<button class="btn sm" id="skip" type="button" hidden>Skip</button>
+<button class="btn sm" id="snd" type="button" hidden>Mute</button>
+
+<div class="wall" id="wall" aria-hidden="true"></div>
+<div class="shade"></div>
+
+<nav>
+  <a class="brand" href="#"><span id="brandLogo"></span><span>Deep Fried Memes</span></a>
+  <div class="right">
+    <a class="xbtn" id="xNav" href="#" target="_blank" rel="noopener" aria-label="$DFM on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+    <button class="btn hot" type="button" data-fry><span class="long">Deep Fry Meme Generator</span><span class="short">Meme Generator</span></button>
+  </div>
+</nav>
+
+<main>
+  <div class="panel">
+    <div class="logo" id="bigLogo"></div>
+    <h1>Deep Fried Memes</h1>
+    <div class="story" id="story" aria-live="polite">
+      <span>2026. Memes were officially dead.</span>
+      <span>No memes were running. Just bundles and dead charts.</span>
+      <span>Then on Christmas Day, one X post changed everything.</span>
+      <span>Now the timeline is nothing but deep fried memes.</span>
+      <span>2027 is the year memes come back.</span>
+    </div>
+    <div class="lore">
+      <p>Memecoins are meant to be memes. But in 2026 we had none. Memes were officially dead, and nothing was running.</p>
+      <p>Then on Christmas Day, one X post changed it: "we yes we are all bringing this vibe into 2027", with two deep fried memes. Now the replies are flooded with them: thousands of blown-out, crunched, laser-eyed memes from people who missed memes as much as we did.</p>
+      <p>Deep Fried Memes. 2027 is the year memes come back.</p>
+    </div>
+    <div class="ca"><code id="ca">Dropping soon</code><button id="copy" type="button">Copy</button></div>
+    <div class="acts">
+      <a class="btn hot" id="buy" href="#">Dropping soon</a>
+      <button class="btn" type="button" data-fry>Deep Fry Meme Generator</button>
+    </div>
+    <a class="postlink" id="postOpen" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>See the X post that started it</a>
+  </div>
+</main>
+<footer>$DFM is a memecoin with no promise of value or return. Not affiliated with @_dotpng.</footer>
+
+<div id="fryer" role="dialog" aria-modal="true" aria-label="Deep fry generator">
+  <div class="fr">
+    <div class="fr-stage">
+      <canvas id="frOut"></canvas>
+      <span class="hint" id="frHint">Tap the picture to add laser eyes</span>
+    </div>
+    <div class="fr-side">
+      <div class="fr-head"><h3>Deep Fry Meme Generator</h3><button class="btn sm" type="button" id="frClose">Close</button></div>
+      <label class="btn" for="frFile">Upload a picture</label>
+      <input type="file" id="frFile" accept="image/*" class="sr">
+      <div>
+        <div class="heat-row"><span>Heat</span><b id="frStage">Deep fried</b></div>
+        <input type="range" id="frHeat" min="0" max="100" value="70" aria-label="Heat">
+        <div class="scale"><span>Raw</span><span>Crispy</span><span>Deep fried</span><span>Nuclear</span></div>
+      </div>
+      <div class="tools">
+        <button class="tool" type="button" id="tEyes" aria-pressed="true">Tap: laser eyes</button>
+        <button class="tool" type="button" id="tBulge" aria-pressed="false">Tap: bulge</button>
+        <button class="tool" type="button" id="tEmoji" aria-pressed="true">Emoji spam</button>
+        <button class="tool" type="button" id="tCrunch" aria-pressed="true">JPEG crunch</button>
+      </div>
+      <button class="btn sm" type="button" id="frClear">Clear taps</button>
+      <div class="fr-actions">
+        <button class="btn hot" type="button" id="frSave">Download</button>
+        <button class="btn" type="button" id="frPost">Post on X</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const C = window.DFM || {};
+  const $ = (id) => document.getElementById(id);
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const POST_ID = (C.POST_URL || "").split("/status/")[1] || "2136535243997986978";
+
+  /* ---------- the fryer engine ---------- */
+  function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const EMO = ["😂", "👌", "💯", "🔥", "🅱️", "😳", "👀", "💀", "😤"];
+  function canvasOf(w, h) { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; }
+  async function fry(src, o) {
+    const heat = Math.max(0, Math.min(1, o.heat)), R = rng(o.seed || 7);
+    const sw = src.width, sh = src.height, k = Math.min(1, (o.max || 1000) / Math.max(sw, sh));
+    const w = Math.round(sw * k), h = Math.round(sh * k);
+    const c = canvasOf(w, h), x = c.getContext("2d", { willReadFrequently: true });
+    x.drawImage(src, 0, 0, w, h);
+    const pts = o.points || [];
+    // bulge
+    pts.filter((p) => p.t === "bulge").forEach((p) => {
+      const rad = Math.min(w, h) * .3, cx = p.x * w, cy = p.y * h;
+      const sd = x.getImageData(0, 0, w, h), dd = x.createImageData(w, h); dd.data.set(sd.data);
+      const pw = 1.4 + heat * 1.4;
+      for (let y = Math.max(0, cy - rad | 0); y < Math.min(h, cy + rad); y++) for (let xx = Math.max(0, cx - rad | 0); xx < Math.min(w, cx + rad); xx++) {
+        const dx = xx - cx, dy = y - cy, d = Math.sqrt(dx * dx + dy * dy) / rad; if (d >= 1) continue;
+        const f = Math.pow(d, pw) / (d || 1), sx = Math.round(cx + dx * f), sy = Math.round(cy + dy * f), si = (sy * w + sx) * 4, di = (y * w + xx) * 4;
+        dd.data[di] = sd.data[si]; dd.data[di + 1] = sd.data[si + 1]; dd.data[di + 2] = sd.data[si + 2];
+      }
+      x.putImageData(dd, 0, 0);
+    });
+    // colour: saturation, contrast, warm tint, noise
+    if (heat > 0) {
+      const id = x.getImageData(0, 0, w, h), d = id.data, sf = 1 + heat * 3.6, cf = 1 + heat * 2.1, br = heat * 22, nz = heat * 70, wr = heat * 26, wb = heat * 34;
+      for (let i = 0; i < d.length; i += 4) {
+        let r = d[i], g = d[i + 1], b = d[i + 2]; const gr = .3 * r + .59 * g + .11 * b;
+        r = gr + (r - gr) * sf; g = gr + (g - gr) * sf; b = gr + (b - gr) * sf;
+        const n = (R() - .5) * nz;
+        d[i] = (r - 128) * cf + 128 + br + wr + n; d[i + 1] = (g - 128) * cf + 128 + br + n; d[i + 2] = (b - 128) * cf + 128 + br - wb + n;
+      }
+      x.putImageData(id, 0, 0);
+      // sharpen
+      if (heat > .25) {
+        const s = x.getImageData(0, 0, w, h), o2 = x.createImageData(w, h), a = s.data, out = o2.data, amt = heat * 1.6;
+        for (let y = 0; y < h; y++) for (let xx = 0; xx < w; xx++) {
+          const i = (y * w + xx) * 4;
+          if (y === 0 || xx === 0 || y === h - 1 || xx === w - 1) { out[i] = a[i]; out[i + 1] = a[i + 1]; out[i + 2] = a[i + 2]; out[i + 3] = 255; continue; }
+          for (let ch = 0; ch < 3; ch++) { const v = a[i + ch] * (1 + 4 * amt) - amt * (a[i - 4 + ch] + a[i + 4 + ch] + a[i - w * 4 + ch] + a[i + w * 4 + ch]); out[i + ch] = v; }
+          out[i + 3] = 255;
+        }
+        x.putImageData(o2, 0, 0);
+      }
+    }
+    // emoji spam
+    if (o.emoji && heat > .05) {
+      const n = Math.round(2 + heat * 13);
+      for (let i = 0; i < n; i++) {
+        const s = w * (.06 + R() * .12); x.save(); x.translate(R() * w, R() * h); x.rotate((R() - .5) * 1.2);
+        x.font = `${s}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; x.textAlign = "center"; x.textBaseline = "middle";
+        x.fillText(EMO[Math.floor(R() * EMO.length)], 0, 0); x.restore();
+      }
+    }
+    // watermark
+    if (o.mark) {
+      const s = Math.max(18, w * .06); x.save(); x.font = `900 ${s}px Impact, "Arial Black", sans-serif`; x.textAlign = "right"; x.textBaseline = "bottom";
+      x.lineWidth = s * .14; x.strokeStyle = "#000"; x.fillStyle = "#fff"; x.strokeText("$DFM", w - s * .4, h - s * .3); x.fillText("$DFM", w - s * .4, h - s * .3); x.restore();
+    }
+    // JPEG crunch: shrink, then save as a bad JPEG over and over
+    if (o.crunch && heat > .05) {
+      const sc = 1 - heat * .45, t = canvasOf(Math.max(8, w * sc | 0), Math.max(8, h * sc | 0)), tx = t.getContext("2d");
+      tx.drawImage(c, 0, 0, t.width, t.height);
+      const passes = Math.round(1 + heat * 6), q = Math.max(.03, .5 - heat * .46);
+      for (let i = 0; i < passes; i++) {
+        const im = new Image(); im.src = t.toDataURL("image/jpeg", q); await im.decode(); tx.drawImage(im, 0, 0);
+      }
+      x.imageSmoothingEnabled = heat < .6; x.drawImage(t, 0, 0, w, h);
+    }
+    // laser eyes: a white-hot starburst with a red halo (drawn last so the crunch doesn't eat it)
+    pts.filter((p) => p.t === "eye").forEach((p) => {
+      const cx = p.x * w, cy = p.y * h, r = Math.min(w, h) * (.05 + heat * .04);
+      x.save();
+      const h0 = x.createRadialGradient(cx, cy, 0, cx, cy, r * 2.4); h0.addColorStop(0, "rgba(255,40,20,1)"); h0.addColorStop(.45, "rgba(235,0,0,.8)"); h0.addColorStop(1, "rgba(200,0,0,0)");
+      x.fillStyle = h0; x.beginPath(); x.arc(cx, cy, r * 2.4, 0, Math.PI * 2); x.fill(); // red halo shows on light pictures too
+      x.globalCompositeOperation = "lighter";
+      const g = x.createRadialGradient(cx, cy, 0, cx, cy, r * 1.6); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(.3, "rgba(255,230,200,.9)"); g.addColorStop(1, "rgba(255,60,30,0)");
+      x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r * 1.6, 0, Math.PI * 2); x.fill();
+      for (let k = 0; k < 8; k++) {
+        const a = k * Math.PI / 4 + .2, L = r * (k % 2 ? 2.4 : 4.2), ux = Math.cos(a), uy = Math.sin(a);
+        const lg = x.createLinearGradient(cx, cy, cx + ux * L, cy + uy * L); lg.addColorStop(0, "rgba(255,255,255,1)"); lg.addColorStop(1, "rgba(255,200,180,0)");
+        x.strokeStyle = lg; x.lineWidth = Math.max(1.2, r * .07); x.beginPath(); x.moveTo(cx - ux * L, cy - uy * L); x.lineTo(cx + ux * L, cy + uy * L); x.stroke();
+      }
+      x.fillStyle = "#fff"; x.beginPath(); x.arc(cx, cy, r * .38, 0, Math.PI * 2); x.fill();
+      x.restore();
+    });
+    return c;
+  }
+
+
+  /* ---------- stand-in memes (used until real ones are in config MEMES) ---------- */
+  const BIG = ["😂", "👌", "💯", "🔥", "😳", "💀", "🤨", "🗿"];
+  function tileSrc(i) {
+    const R = rng(900 + i), S = 420, c = canvasOf(S, S), x = c.getContext("2d"), pick = (a) => a[Math.floor(R() * a.length)];
+    const IMP = 'Impact, "Arial Black", sans-serif', COMIC = '"Comic Sans MS", "Chalkboard SE", Arial, sans-serif';
+    const fitFont = (t, base, font, maxW) => { let fs = S * base; x.font = `900 ${fs}px ${font}`; while (x.measureText(t).width > maxW && fs > 16) { fs -= 3; x.font = `900 ${fs}px ${font}`; } return fs; };
+    const say = (t, y, col = "#fff", stroke = "#000", base = .15, font = IMP, cx = S / 2, maxW = S * .92) => { const fs = fitFont(t, base, font, maxW); x.textAlign = "center"; x.textBaseline = "middle"; x.lineWidth = fs * .16; x.lineJoin = "round"; if (stroke) { x.strokeStyle = stroke; x.strokeText(t, cx, y); } x.fillStyle = col; x.fillText(t, cx, y); };
+    const emo = (e, px, py, sz) => { x.font = `${sz}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(e, px, py); };
+    const hue = R() * 360, type = i % 10;
+    if (type === 0) { // word art
+      x.fillStyle = `hsl(${hue},40%,92%)`; x.fillRect(0, 0, S, S);
+      const t = ["MEMES", "YHEAT", "2027", "FRIED", "HAHA", "OOF", "M3M3S"][i % 7]; const fs = fitFont(t, .32, IMP, S * .9);
+      x.save(); x.translate(S / 2, S / 2); x.rotate(-.12); x.textAlign = "center"; x.textBaseline = "middle";
+      for (let k = 14; k > 0; k--) { x.fillStyle = `hsl(${(hue + k * 8) % 360},70%,${30 + k}%)`; x.fillText(t, k * 1.6, k * 1.6); }
+      const g = x.createLinearGradient(-S / 2, 0, S / 2, 0); ["#ff004c", "#ffb800", "#2bff00", "#00c8ff", "#a100ff"].forEach((col, k) => g.addColorStop(k / 4, col));
+      x.fillStyle = g; x.fillText(t, 0, 0); x.lineWidth = 3; x.strokeStyle = "#111"; x.strokeText(t, 0, 0); x.restore();
+    } else if (type === 1) { // correct / wrong / corrong
+      x.fillStyle = "#fff"; x.fillRect(0, 0, S, S); x.fillStyle = "#ddd"; x.fillRect(0, S / 2 - 1, S, 2);
+      const tick = (px, py, sz, col) => { x.strokeStyle = col; x.lineWidth = sz * .2; x.lineCap = "round"; x.beginPath(); x.moveTo(px - sz * .5, py); x.lineTo(px - sz * .1, py + sz * .4); x.lineTo(px + sz * .6, py - sz * .5); x.stroke(); };
+      const cross = (px, py, sz, col) => { x.strokeStyle = col; x.lineWidth = sz * .2; x.lineCap = "round"; x.beginPath(); x.moveTo(px - sz * .45, py - sz * .45); x.lineTo(px + sz * .45, py + sz * .45); x.moveTo(px + sz * .45, py - sz * .45); x.lineTo(px - sz * .45, py + sz * .45); x.stroke(); };
+      const words = [["Correct", "Wrong", "Corrong"], ["Fresh", "Fried", "Frish"], ["Meme", "Dead", "Meed"]][i % 3];
+      x.textAlign = "left"; x.textBaseline = "middle"; x.font = `800 ${S * .1}px Arial, sans-serif`;
+      tick(S * .12, S * .14, S * .1, "#19b34a"); x.fillStyle = "#19b34a"; x.fillText(words[0], S * .24, S * .14);
+      cross(S * .12, S * .33, S * .1, "#e0242e"); x.fillStyle = "#e0242e"; x.fillText(words[1], S * .24, S * .33);
+      tick(S * .12, S * .7, S * .16, "#19b34a"); x.save(); x.translate(S * .24, S * .7); x.rotate(-.06); x.font = `900 ${S * .15}px Arial, sans-serif`; x.fillStyle = "#19b34a"; x.fillText(words[2], 0, 0); x.restore();
+    } else if (type === 2) { // sunset landscape
+      const g = x.createLinearGradient(0, 0, 0, S); g.addColorStop(0, `hsl(${hue},80%,55%)`); g.addColorStop(.6, `hsl(${(hue + 40) % 360},90%,65%)`); x.fillStyle = g; x.fillRect(0, 0, S, S);
+      x.fillStyle = "#fff3a8"; x.beginPath(); x.arc(S * .7, S * .42, S * .14, 0, 6.3); x.fill();
+      x.fillStyle = `hsl(${(hue + 120) % 360},45%,28%)`; x.beginPath(); x.moveTo(0, S); x.lineTo(0, S * .66); x.quadraticCurveTo(S * .3, S * .5, S * .55, S * .68); x.quadraticCurveTo(S * .8, S * .55, S, S * .64); x.lineTo(S, S); x.fill();
+      say(pick(["WHEN THE", "ME WHEN", "POV:"]), S * .12); say(pick(["MEMES COME BACK", "2027 HITS", "FRY TIME"]), S * .9);
+    } else if (type === 3) { // stick figure
+      x.fillStyle = "#f7f7f2"; x.fillRect(0, 0, S, S); x.strokeStyle = "#111"; x.lineWidth = 7; x.lineCap = "round";
+      x.beginPath(); x.arc(S / 2, S * .33, S * .08, 0, 6.3); x.moveTo(S / 2, S * .41); x.lineTo(S / 2, S * .65); x.moveTo(S / 2, S * .48); x.lineTo(S * .36, S * .38); x.moveTo(S / 2, S * .48); x.lineTo(S * .64, S * .38); x.moveTo(S / 2, S * .65); x.lineTo(S * .4, S * .82); x.moveTo(S / 2, S * .65); x.lineTo(S * .6, S * .82); x.stroke();
+      x.fillStyle = "#111"; x.font = `600 ${S * .065}px ${COMIC}`; x.textAlign = "center"; x.fillText(pick(["me after 2026", "the trenches rn", "me seeing memes again"]), S / 2, S * .12);
+    } else if (type === 4) { // three room panels, plain mask face
+      const caps = [["wow a meme", "i am a use fry", "haha yes"], ["what is this", "it is fried", "yes"], ["memes?", "memes.", "MEMES"]][i % 3];
+      for (let k = 0; k < 3; k++) {
+        const y = k * S / 3, g = x.createLinearGradient(0, y, 0, y + S / 3); g.addColorStop(0, "#f2ece2"); g.addColorStop(.72, "#e4dccf"); g.addColorStop(.72, "#c79e6c"); g.addColorStop(1, "#a98250"); x.fillStyle = g; x.fillRect(0, y, S, S / 3 - 2);
+        const fx = S * (.42 + k * .06), fy = y + S * .19; x.fillStyle = "#f1f1f1"; x.strokeStyle = "#999"; x.lineWidth = 2; x.beginPath(); x.ellipse(fx, fy, S * .05, S * .07, 0, 0, 6.3); x.fill(); x.stroke();
+        x.fillStyle = "#333"; x.fillRect(fx - S * .025, fy - S * .015, S * .012, S * .008); x.fillRect(fx + S * .013, fy - S * .015, S * .012, S * .008); x.fillRect(fx - S * .015, fy + S * .03, S * .03, S * .004);
+        x.fillStyle = "#222"; x.font = `500 ${S * .055}px ${COMIC}`; x.textAlign = "left"; x.fillText(caps[k], S * .08, y + S * .075);
+      }
+      x.fillStyle = "#ff7b00"; for (let k = 0; k < 4; k++) { x.beginPath(); x.moveTo(S * (.7 + k * .05), S * .3); x.quadraticCurveTo(S * (.72 + k * .05), S * .2, S * (.7 + k * .05 + .02), S * .17); x.quadraticCurveTo(S * (.75 + k * .05), S * .24, S * (.74 + k * .05), S * .3); x.fill(); }
+    } else if (type === 5) { // glitch text
+      x.fillStyle = "#0b0b12"; x.fillRect(0, 0, S, S); const t = pick(["HAHA YES", "MEMES R BACK", "FRIED", "2027"]);
+      for (let k = 0; k < 7; k++) { const y = S * (.12 + k * .13); x.globalCompositeOperation = "lighter"; say(t, y, "#ff0040", null, .14, IMP, S / 2 - 4); say(t, y, "#00e1ff", null, .14, IMP, S / 2 + 4); x.globalCompositeOperation = "source-over"; }
+    } else if (type === 6) { // text post
+      x.fillStyle = "#15202b"; x.fillRect(0, 0, S, S); x.fillStyle = `hsl(${hue},60%,60%)`; x.beginPath(); x.arc(46, 52, 24, 0, 6.3); x.fill();
+      x.fillStyle = "#e7e9ea"; x.font = `700 ${S * .055}px Inter, Arial, sans-serif`; x.textAlign = "left"; x.textBaseline = "alphabetic"; x.fillText("deep fried enjoyer", 82, 50);
+      x.fillStyle = "#8b98a5"; x.font = `400 ${S * .045}px Inter, Arial, sans-serif`; x.fillText("@memesareback", 82, 72);
+      const lines = [["nobody:", "", "me in 2027:", "*deep fries everything*"], ["2026: no memes", "", "2027:", "MEMES"], ["me: memes are dead", "", "the timeline:", "*fried*"]][i % 3];
+      x.fillStyle = "#e7e9ea"; x.font = `500 ${S * .07}px Inter, Arial, sans-serif`; lines.forEach((t, k) => x.fillText(t, 26, 140 + k * 46));
+    } else if (type === 7) { // giant letter
+      x.fillStyle = `hsl(${hue},85%,55%)`; x.fillRect(0, 0, S, S); say(pick(["E", "B", "OK", "?"]), S * .52, "#fff", "#000", .7);
+    } else if (type === 8) { // classic emoji + caption
+      const g = x.createLinearGradient(0, 0, S, S); g.addColorStop(0, `hsl(${hue},80%,55%)`); g.addColorStop(1, `hsl(${(hue + 120) % 360},80%,45%)`); x.fillStyle = g; x.fillRect(0, 0, S, S);
+      emo(pick(BIG), S / 2, S * .55, S * .5); say(pick(["HAHA YES", "BRUH", "OOF", "SHEESH", "NO U"]), S * .13);
+    } else { // blob face
+      x.fillStyle = `hsl(${hue},70%,70%)`; x.fillRect(0, 0, S, S); x.fillStyle = `hsl(${(hue + 180) % 360},70%,60%)`; x.strokeStyle = "#111"; x.lineWidth = 8;
+      x.beginPath(); x.ellipse(S / 2, S * .56, S * .3, S * .27, 0, 0, 6.3); x.fill(); x.stroke();
+      x.fillStyle = "#fff"; x.beginPath(); x.arc(S * .4, S * .5, S * .07, 0, 6.3); x.arc(S * .6, S * .5, S * .07, 0, 6.3); x.fill();
+      x.fillStyle = "#111"; x.beginPath(); x.arc(S * .41, S * .51, S * .03, 0, 6.3); x.arc(S * .61, S * .51, S * .03, 0, 6.3); x.fill();
+      x.lineWidth = 6; x.beginPath(); x.arc(S / 2, S * .6, S * .1, .2 * Math.PI, .8 * Math.PI); x.stroke(); say(pick(["ME", "YOU", "US IN 2027"]), S * .12);
+    }
+    return c;
+  }
+  async function standIns(n) {
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const R = rng(50 + i), ty = i % 10;
+      const eyes = ty === 9 ? [{ t: "eye", x: .41, y: .51 }, { t: "eye", x: .61, y: .51 }] : (ty === 8 && R() < .6) ? [{ t: "eye", x: .43, y: .5 }, { t: "eye", x: .57, y: .5 }] : [];
+      const c = await fry(tileSrc(i), { heat: .45 + R() * .55, seed: i + 1, emoji: R() < .28, crunch: true, max: 420, points: R() < .3 ? [...eyes, { t: "bulge", x: .3 + R() * .4, y: .3 + R() * .4 }] : eyes });
+      out.push(c.toDataURL("image/jpeg", .82));
+    }
+    return out;
+  }
+  async function logoCanvas(urls) { // a collage logo built from the memes, until a real logo is in config
+    const S = 512, c = canvasOf(S, S), x = c.getContext("2d"), n = 3, cell = S / n;
+    const ims = await Promise.all(urls.slice(0, 9).map((u) => new Promise((r) => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = u; })));
+    ims.forEach((im, i) => { if (im) x.drawImage(im, (i % n) * cell, Math.floor(i / n) * cell, cell, cell); });
+    x.font = `800 ${S * .34}px "Bricolage Grotesque", Impact, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.lineJoin = "round";
+    x.lineWidth = S * .07; x.strokeStyle = "#000"; x.strokeText("DFM", S / 2, S * .53); x.fillStyle = "#fff6d0"; x.fillText("DFM", S / 2, S * .53);
+    return fry(c, { heat: .55, seed: 2, emoji: false, crunch: true, max: S });
+  }
+
+  /* ---------- page wiring ---------- */
+  (function story() { const L = [...$("story").children]; let i = 0; L[0].classList.add("on");
+    setInterval(() => { L[i].classList.remove("on"); L[i].classList.add("out"); const prev = L[i]; setTimeout(() => prev.classList.remove("out"), 500); i = (i + 1) % L.length; L[i].classList.add("on"); }, 2600); })();
+  if (C.X_URL) $("xNav").href = C.X_URL; else $("xNav").style.display = "none";
+  if (C.CA) {
+    $("ca").textContent = C.CA; const b = $("buy"); b.href = "https://pump.fun/coin/" + C.CA; b.target = "_blank"; b.rel = "noopener"; b.textContent = "Buy on pump.fun";
+  } else $("buy").addEventListener("click", (e) => e.preventDefault());
+  $("copy").addEventListener("click", async () => {
+    if (!C.CA) return toast("CA drops at launch");
+    try { await navigator.clipboard.writeText(C.CA); toast("CA copied"); } catch (e) { toast("Copy failed, select it instead"); }
+  });
+  $("postOpen").href = C.POST_URL || "https://x.com/_dotpng/status/" + POST_ID;
+  // load the memes: real ones from config, otherwise stand-ins
+  let MEMES = [];
+  const memesReady = (async () => {
+    try { await document.fonts.load('800 100px "Bricolage Grotesque"'); } catch (e) {}
+    MEMES = (C.MEMES && C.MEMES.length) ? C.MEMES.slice() : await standIns(40);
+    MEMES.forEach((u) => { const im = new Image(); im.src = u; });
+    buildWall();
+    const setLogo = (el, node) => { el.innerHTML = ""; el.appendChild(node); };
+    if (C.LOGO) { ["bigLogo", "brandLogo"].forEach((id) => { const im = new Image(); im.src = C.LOGO; im.alt = ""; setLogo($(id), im); }); }
+    else { const lc = await logoCanvas(MEMES); setLogo($("bigLogo"), lc); const sm = canvasOf(68, 68); sm.getContext("2d").drawImage(lc, 0, 0, 68, 68); setLogo($("brandLogo"), sm); }
+  })();
+  function buildWall() {
+    const w = $("wall"), cols = Math.max(2, Math.min(7, Math.round(innerWidth / 230)));
+    w.innerHTML = "";
+    for (let c = 0; c < cols; c++) {
+      const col = document.createElement("div"); col.className = "col"; col.style.setProperty("--d", (38 + (c % 3) * 9) + "s");
+      const list = []; for (let i = 0; i < 8; i++) list.push(MEMES[(c * 5 + i * 3) % MEMES.length]);
+      [...list, ...list].forEach((u) => { const im = new Image(); im.src = u; im.alt = ""; im.loading = "lazy"; col.appendChild(im); });
+      w.appendChild(col);
+    }
+  }
+
+  /* ---------- the fryer UI ---------- */
+  let frSrc = null, frPts = [], frTool = "eye", frSeed = 11, frBusy = 0, frTimer;
+  function sampleImage() { return tileSrc(1); }
+  const stageName = (v) => v < 15 ? "Raw" : v < 40 ? "Crispy" : v < 80 ? "Deep fried" : "Nuclear";
+  async function render() {
+    const token = ++frBusy, v = +$("frHeat").value;
+    $("frStage").textContent = stageName(v);
+    let out; try { out = await fry(frSrc, { heat: v / 100, seed: frSeed, emoji: $("tEmoji").getAttribute("aria-pressed") === "true", crunch: $("tCrunch").getAttribute("aria-pressed") === "true", points: frPts, mark: true, max: 1000 }); } catch (err) { console.error("fry failed", err); return; }
+    if (token !== frBusy) return;
+    const o = $("frOut"); o.width = out.width; o.height = out.height; o.getContext("2d").drawImage(out, 0, 0);
+  }
+  const later = () => { clearTimeout(frTimer); frTimer = setTimeout(render, 90); };
+  async function openFryer() {
+    if (!frSrc) {
+      frPts = [];
+      if (C.LOGO) { try { const im = new Image(); im.src = C.LOGO; await im.decode(); frSrc = im; } catch (e) {} }
+      if (!frSrc) { frSrc = sampleImage(); frPts = [{ t: "eye", x: .43, y: .5 }, { t: "eye", x: .57, y: .5 }]; }
+    }
+    $("fryer").classList.add("open"); render();
+  }
+  document.querySelectorAll("[data-fry]").forEach((b) => b.addEventListener("click", openFryer));
+  $("frClose").addEventListener("click", () => $("fryer").classList.remove("open"));
+  $("fryer").addEventListener("click", (e) => { if (e.target.id === "fryer") $("fryer").classList.remove("open"); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") $("fryer").classList.remove("open"); });
+  $("frHeat").addEventListener("input", later);
+  $("frFile").addEventListener("change", async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    try { frSrc = await createImageBitmap(f); frPts = []; frSeed = Math.floor(Math.random() * 1e6); render(); toast("Tap faces for laser eyes"); } catch (err) { toast("That file isn't a picture we can read"); }
+  });
+  function setTool(t) { frTool = t; $("tEyes").setAttribute("aria-pressed", t === "eye"); $("tBulge").setAttribute("aria-pressed", t === "bulge"); $("frHint").textContent = t === "eye" ? "Tap the picture to add laser eyes" : "Tap the picture to bulge it"; }
+  $("tEyes").addEventListener("click", () => setTool("eye"));
+  $("tBulge").addEventListener("click", () => setTool("bulge"));
+  ["tEmoji", "tCrunch"].forEach((id) => $(id).addEventListener("click", () => { const b = $(id); b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); render(); }));
+  $("frClear").addEventListener("click", () => { frPts = []; frSeed = Math.floor(Math.random() * 1e6); render(); });
+  $("frOut").addEventListener("pointerup", (e) => {
+    const r = e.target.getBoundingClientRect();
+    frPts.push({ t: frTool, x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }); render();
+  });
+  $("frSave").addEventListener("click", () => {
+    $("frOut").toBlob((b) => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "deep-fried-$DFM.jpg"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast("Saved. Now post it with $DFM"); }, "image/jpeg", .9);
+  });
+  const POST_TEXT = "Deep fried it. Memes are back.\n\n$DFM";
+  $("frPost").addEventListener("click", async () => {
+    const blob = await new Promise((r) => $("frOut").toBlob(r, "image/png"));
+    const file = new File([blob], "deep-fried-dfm.png", { type: "image/png" });
+    // phones: the share sheet sends the picture and text straight into the X app
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], text: POST_TEXT }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    // computers: copy the picture, open the post box, then paste
+    const win = window.open("https://x.com/intent/post?text=" + encodeURIComponent(POST_TEXT), "_blank", "noopener");
+    try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); toast("Picture copied. Paste it into your post (Ctrl/Cmd + V)"); }
+    catch (e) { toast("Download it, then attach it to your post"); }
+    if (!win) location.href = "https://x.com/intent/post?text=" + encodeURIComponent(POST_TEXT);
+  });
+
+
+  /* ---------- sound (made in the browser, starts on the tap) ---------- */
+  let AC = null, M = null;
+  function audioStart() { try { AC = new (window.AudioContext || window.webkitAudioContext)(); M = AC.createGain(); M.gain.value = .9; M.connect(AC.destination); } catch (e) { AC = null; } }
+  function nb(s) { const b = AC.createBuffer(1, AC.sampleRate * s, AC.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; }
+  function ramp(g, v, sec) { if (!AC) return; const t = AC.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(Math.max(g.gain.value, .0001), t); g.gain.exponentialRampToValueAtTime(v, t + sec); }
+  function tone(f, dur, vol, type = "sine", delay = 0) { if (!AC) return; const t = AC.currentTime + delay, o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g); g.connect(M); o.start(t); o.stop(t + dur + .05); }
+  const SHAPE = (() => { const c = new Float32Array(1024); for (let i = 0; i < 1024; i++) c[i] = Math.tanh((i / 512 - 1) * 7); return c; })();
+  function hit(v) { // a crunchy bass-boosted thump for each meme slam
+    if (!AC) return; const t = AC.currentTime, o = AC.createOscillator(), ws = AC.createWaveShaper(), g = AC.createGain();
+    ws.curve = SHAPE; o.frequency.setValueAtTime(90 + Math.random() * 70, t); o.frequency.exponentialRampToValueAtTime(40, t + .18);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .22); o.connect(ws); ws.connect(g); g.connect(M); o.start(t); o.stop(t + .25);
+    const n = AC.createBufferSource(), f = AC.createBiquadFilter(), ng = AC.createGain(); n.buffer = nb(.08); f.type = "bandpass"; f.frequency.value = 1500 + Math.random() * 3000; f.Q.value = 1.2;
+    ng.gain.setValueAtTime(v * .6, t); ng.gain.exponentialRampToValueAtTime(.0001, t + .07); n.connect(f); f.connect(ng); ng.connect(M); n.start(t); n.stop(t + .09);
+  }
+  function boom() {
+    if (!AC) return; const t = AC.currentTime, o = AC.createOscillator(), ws = AC.createWaveShaper(), g = AC.createGain();
+    ws.curve = SHAPE; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(36, t + .7);
+    g.gain.setValueAtTime(.75, t); g.gain.exponentialRampToValueAtTime(.0001, t + 1.2); o.connect(ws); ws.connect(g); g.connect(M); o.start(t); o.stop(t + 1.25);
+  }
+  let DRONE = null;
+  function droneStart() { if (!AC) return; const t = AC.currentTime, o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), lp = AC.createBiquadFilter(); o.frequency.value = 55; o2.frequency.value = 82.6; o2.type = "triangle"; lp.type = "lowpass"; lp.frequency.value = 260; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .8); o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(M); o.start(t); o2.start(t); DRONE = { g, o, o2 }; }
+  function droneStop() { if (!DRONE) return; const d = DRONE; DRONE = null; ramp(d.g, .0001, .4); setTimeout(() => { try { d.o.stop(); d.o2.stop(); } catch (e) {} }, 600); }
+  let SIZ = null;
+  function sizzle(level) {
+    if (!AC) return;
+    if (!SIZ) { const n = AC.createBufferSource(), hp = AC.createBiquadFilter(), g = AC.createGain(); n.buffer = nb(3); n.loop = true; hp.type = "highpass"; hp.frequency.value = 2600; g.gain.value = .0001; n.connect(hp); hp.connect(g); g.connect(M); n.start(); SIZ = { g }; }
+    ramp(SIZ.g, Math.max(.0001, level), 1.5);
+  }
+  function ding() { tone(1046.5, .5, .1); tone(1568, .7, .07, "sine", .06); }
+  let muted = false;
+  function showSnd() { $("snd").hidden = false; $("snd").textContent = AC && !muted ? "Mute" : "Sound on"; }
+  $("snd").addEventListener("click", () => {
+    if (!AC) { audioStart(); sizzle(.02); muted = false; }
+    else { muted = !muted; ramp(M, muted ? .0001 : .9, .3); if (AC.state === "suspended") AC.resume(); }
+    showSnd();
+  });
+
+  /* ---------- intro ---------- */
+  let skipped = false, done = false;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  scrollTo(0, 0);
+  function endIntro() {
+    if (done) return; done = true; droneStop();
+    $("intro").classList.add("gone"); $("skip").hidden = true;
+    document.documentElement.classList.remove("intro");
+    try { localStorage.setItem("dfm_seen", "1"); } catch (e) {}
+    sizzle(.02); showSnd();
+    setTimeout(() => { $("intro").style.display = "none"; }, 800);
+  }
+  $("skip").addEventListener("click", () => { skipped = true; if (!AC) audioStart(); endIntro(); });
+  const on = (id) => $(id).classList.add("on");
+  async function off(id) { const el = $(id); el.classList.remove("on"); el.classList.add("out"); await wait(420); }
+  function shake() { const el = $("intro"); el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+  let fi = 0;
+  async function flood(count, startGap, endGap, minW, maxW, spread) {
+    const f = $("flood"); f.classList.remove("clear");
+    for (let i = 0; i < count; i++) {
+      if (skipped) return;
+      const im = new Image(), k = i / Math.max(1, count - 1), wv = minW + Math.random() * (maxW - minW);
+      im.src = MEMES[fi++ % MEMES.length]; im.alt = "";
+      im.style.width = `min(${wv}vw, ${wv * 1.6}vh)`; im.style.left = (50 + (Math.random() - .5) * spread) + "%"; im.style.top = (50 + (Math.random() - .5) * spread) + "%";
+      im.style.setProperty("--r", ((Math.random() - .5) * 24).toFixed(1) + "deg");
+      f.appendChild(im); hit(.22 + k * .25); if (i % 4 === 3) shake();
+      await wait(startGap + (endGap - startGap) * Math.pow(k, .6));
+    }
+  }
+  async function clearFlood() { const f = $("flood"); f.classList.add("clear"); await wait(380); f.innerHTML = ""; }
+
+  async function intro() {
+    let seen = false; try { seen = localStorage.getItem("dfm_seen") === "1"; } catch (e) {}
+    if (seen) $("skip").hidden = false;
+    await new Promise((res) => $("iGate").addEventListener("click", res, { once: true }));
+    if (skipped) return;
+    audioStart(); tone(220, .3, .08);
+    $("iGate").classList.add("gone");
+    await memesReady; if (skipped) return;
+
+    // so many deep fried memes, then straight to the site
+    sizzle(.12);
+    await flood(46, 230, 22, 22, 42, 105); if (skipped) return;
+    boom(); $("flash").classList.add("on"); shake(); await wait(650); if (skipped) return;
+    endIntro();
+  }
+  if (reduce) endIntro(); else intro();
+
+  let tt;
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 1800); }
+})();
+</script>
+</body>
+</html>
