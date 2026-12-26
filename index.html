@@ -90,6 +90,43 @@
   @media (max-width: 760px) { .btn .long { display: none; } .btn .short { display: inline; } }
   footer { position: relative; z-index: 2; text-align: center; padding: 0 20px 30px; color: var(--dim); font-size: 12px; }
 
+
+  /* one screen, no scrolling */
+  main { min-height: 100vh; min-height: 100svh; padding: 78px 16px 16px; }
+  .panel { width: min(1040px, 100%); display: grid; grid-template-columns: 1fr 1.15fr; gap: 34px; align-items: center; padding: clamp(20px, 3.5vh, 34px); }
+  .logo { width: clamp(84px, 14vh, 132px); height: clamp(84px, 14vh, 132px); margin-bottom: clamp(12px, 2vh, 22px); }
+  h1 { font-size: clamp(38px, min(6vw, 8vh), 72px); margin-bottom: 14px; }
+  .story { margin: 0; height: 2.6em; font-size: clamp(18px, 2.6vh, 26px); }
+  .lore p { font-size: clamp(14px, 1.9vh, 17px); line-height: 1.55; margin-bottom: 10px; }
+  .ca { margin: 14px 0 10px; }
+  .acts { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .acts .btn { padding: 12px 12px; font-size: 14px; }
+  .acts .btn svg { width: 14px; height: 14px; flex: none; }
+  .xfollow { grid-column: auto; }
+  .fine { margin: 12px 0 0; font-size: 11px; color: var(--dim); }
+  footer { display: none; }
+  @media (max-width: 860px) {
+    main { padding: 70px 10px 10px; align-items: start; }
+    .panel { grid-template-columns: 1fr; gap: 0; padding: 16px; }
+    .p-left { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+    .logo { width: 64px; height: 64px; margin: 0; grid-row: span 1; }
+    h1 { font-size: clamp(28px, 8vw, 38px); margin: 0; }
+    .story { grid-column: 1 / -1; height: 2.6em; font-size: clamp(15px, 4.4vw, 19px); margin: 10px 0 8px; }
+    .lore p { font-size: clamp(13px, 3.6vw, 15px); line-height: 1.45; margin-bottom: 7px; }
+    .lore p:last-child { margin-bottom: 0; }
+    .ca { margin: 10px 0 8px; } .ca code { padding: 11px 12px; font-size: 12px; }
+    .acts .btn { padding: 11px 8px; font-size: 13px; white-space: normal; text-align: center; min-width: 0; }
+    .acts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .panel, .p-left, .p-right { min-width: 0; }
+    .p-left { grid-template-columns: auto minmax(0, 1fr); }
+    h1 { font-size: clamp(26px, 7.4vw, 36px); line-height: 1; }
+    .fine { margin-top: 8px; font-size: 10px; }
+  }
+  @media (max-width: 860px) and (max-height: 720px) {
+    main { padding-top: 64px; } .logo { width: 52px; height: 52px; } h1 { font-size: 28px; }
+    .story { font-size: 15px; margin: 8px 0 6px; } .lore p { font-size: 12.5px; margin-bottom: 5px; }
+    .ca { margin: 8px 0 6px; } .acts .btn { padding: 10px 8px; } .fine { display: none; }
+  }
   /* fryer */
   #fryer { position: fixed; inset: 0; z-index: 50; background: rgba(6,5,4,.94); display: none; place-items: center; padding: 20px; }
   #fryer.open { display: grid; }
@@ -112,7 +149,7 @@
 
   .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--gold); color: #1a1206; padding: 10px 16px; border-radius: 10px; font-weight: 700; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 70; }
   .toast.on { opacity: 1; }
-  #snd { position: fixed; left: 18px; bottom: 18px; z-index: 30; }
+  #snd { position: static; height: 44px; background: rgba(12,10,8,.8); }
   #snd[hidden], #skip[hidden] { display: none; }
 
   /* ---------- intro ---------- */
@@ -187,30 +224,34 @@
 
 <main>
   <div class="panel">
-    <div class="logo" id="bigLogo"></div>
-    <h1>Deep Fried Memes</h1>
-    <div class="story" id="story" aria-live="polite">
-      <span>2026. Memes were officially dead.</span>
-      <span>No memes were running. Just bundles and dead charts.</span>
-      <span>Then on Christmas Day, one X post changed everything.</span>
-      <span>Now the timeline is nothing but deep fried memes.</span>
-      <span>2027 is the year memes come back.</span>
+    <div class="p-left">
+      <div class="logo" id="bigLogo"></div>
+      <h1>Deep Fried Memes</h1>
+      <div class="story" id="story" aria-live="polite">
+        <span>2026. Memes were officially dead.</span>
+        <span>No memes were running. Just bundles and dead charts.</span>
+        <span>Then on Christmas Day, one X post changed everything.</span>
+        <span>Now the timeline is nothing but deep fried memes.</span>
+        <span>2027 is the year memes come back.</span>
+      </div>
     </div>
-    <div class="lore">
-      <p>Memecoins are meant to be memes. But in 2026 we had none. Memes were officially dead, and nothing was running.</p>
-      <p>Then on Christmas Day, one X post changed it: "we yes we are all bringing this vibe into 2027", with two deep fried memes. Now the replies are flooded with them: thousands of blown-out, crunched, laser-eyed memes from people who missed memes as much as we did.</p>
-      <p>Deep Fried Memes. 2027 is the year memes come back.</p>
+    <div class="p-right">
+      <div class="lore">
+        <p>Memecoins are meant to be memes. But in 2026 we had none. Memes were officially dead, and nothing was running.</p>
+        <p>Then on Christmas Day, one X post brought deep fried memes into 2027. Now the replies are flooded with them: blown-out, crunched, laser-eyed memes from people who missed memes as much as we did.</p>
+        <p>2027 is the year memes come back.</p>
+      </div>
+      <div class="ca"><code id="ca">Dropping soon</code><button id="copy" type="button">Copy</button></div>
+      <div class="acts">
+        <a class="btn hot" id="buy" href="#">Dropping soon</a>
+        <button class="btn" type="button" data-fry><span class="long">Deep Fry Meme Generator</span><span class="short">Meme Generator</span></button>
+        <a class="btn xfollow" id="xFollow" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span class="long">Follow @dpfmemes</span><span class="short">@dpfmemes</span></a>
+        <a class="btn" id="postOpen" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span class="long">The post that started it</span><span class="short">The X post</span></a>
+      </div>
+      <p class="fine">$DFM is a memecoin with no promise of value or return. Not affiliated with @_dotpng.</p>
     </div>
-    <div class="ca"><code id="ca">Dropping soon</code><button id="copy" type="button">Copy</button></div>
-    <div class="acts">
-      <a class="btn hot" id="buy" href="#">Dropping soon</a>
-      <button class="btn" type="button" data-fry>Deep Fry Meme Generator</button>
-      <a class="btn xfollow" id="xFollow" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Follow @dpfmemes</a>
-    </div>
-    <a class="postlink" id="postOpen" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>See the X post that started it</a>
   </div>
 </main>
-<footer>$DFM is a memecoin with no promise of value or return. Not affiliated with @_dotpng.</footer>
 
 <div id="fryer" role="dialog" aria-modal="true" aria-label="Deep fry generator">
   <div class="fr">
@@ -429,7 +470,7 @@
   /* ---------- page wiring ---------- */
   (function story() { const L = [...$("story").children]; let i = 0; L[0].classList.add("on");
     setInterval(() => { L[i].classList.remove("on"); L[i].classList.add("out"); const prev = L[i]; setTimeout(() => prev.classList.remove("out"), 500); i = (i + 1) % L.length; L[i].classList.add("on"); }, 2600); })();
-  if (C.X_URL) { $("xNav").href = C.X_URL; $("xFollow").href = C.X_URL; const h = C.X_URL.split("/").filter(Boolean).pop(); $("xFollow").lastChild.textContent = "Follow @" + h; }
+  if (C.X_URL) { $("xNav").href = C.X_URL; $("xFollow").href = C.X_URL; const h = C.X_URL.split("/").filter(Boolean).pop(); $("xFollow").querySelector(".long").textContent = "Follow @" + h; $("xFollow").querySelector(".short").textContent = "@" + h; }
   else { $("xNav").style.display = "none"; $("xFollow").style.display = "none"; }
   if (C.CA) {
     $("ca").textContent = C.CA; const b = $("buy"); b.href = "https://pump.fun/coin/" + C.CA; b.target = "_blank"; b.rel = "noopener"; b.textContent = "Buy on pump.fun";
@@ -548,7 +589,7 @@
   }
   function ding() { tone(1046.5, .5, .1); tone(1568, .7, .07, "sine", .06); }
   let muted = false;
-  function showSnd() { $("snd").hidden = false; $("snd").textContent = AC && !muted ? "Mute" : "Sound on"; }
+  function showSnd() { const r = document.querySelector("nav .right"); if ($("snd").parentNode !== r) r.prepend($("snd")); $("snd").hidden = false; $("snd").textContent = AC && !muted ? "Mute" : "Sound on"; }
   $("snd").addEventListener("click", () => {
     if (!AC) { audioStart(); sizzle(.02); muted = false; }
     else { muted = !muted; ramp(M, muted ? .0001 : .9, .3); if (AC.state === "suspended") AC.resume(); }
